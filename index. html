@@ -1,0 +1,756 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti, Valery ❤️ | Un Jardín de Amor</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Tipografías románticas y elegantes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Configuración de Tailwind y estilos personalizados -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        rosePetal: '#ffe4e6',
+                        blushPink: '#fecdd3',
+                        romanticPink: '#fb7185',
+                        deepRose: '#e11d48',
+                        passionRed: '#9f1239',
+                        creamPaper: '#fffbfa'
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'pulse-gentle': 'pulseGentle 3s ease-in-out infinite',
+                        'bloom': 'bloom 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(2deg)' },
+                        },
+                        pulseGentle: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.05)' },
+                        },
+                        bloom: {
+                            '0%': { transform: 'scale(0.8)', opacity: '0.5' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base y scrollbar romántico */
+        body {
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 45%, #fecdd3 100%);
+            color: #4c0519;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffe4e6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fb7185;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e11d48;
+        }
+
+        /* Efecto cristal rosado */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(251, 113, 133, 0.35);
+            box-shadow: 0 15px 35px -5px rgba(225, 29, 72, 0.12);
+        }
+
+        /* Animación de pétalos cayendo */
+        .falling-petal {
+            position: fixed;
+            top: -10%;
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0vh) translateX(0px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            90% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(115vh) translateX(var(--sway)) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Partículas explosivas al hacer clic */
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: burstOut 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstOut {
+            0% {
+                transform: translate(-50%, -50%) scale(0.4);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.2) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* Estilos del Sobre Interactivo 3D */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+        .envelope-flap {
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .envelope-card:hover .envelope-flap {
+            transform: rotateX(25deg);
+        }
+        .wax-seal {
+            box-shadow: 0 4px 10px rgba(159, 18, 57, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Animación de flores del jardín */
+        .garden-flower {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+        }
+        .garden-flower:hover {
+            transform: scale(1.12) translateY(-6px);
+            filter: drop-shadow(0 10px 15px rgba(225, 29, 72, 0.25));
+        }
+        .garden-flower.bloomed {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased relative selection:bg-deepRose selection:text-white">
+
+    <!-- Contenedor para la lluvia de pétalos de rosa en el fondo -->
+    <div id="petal-container" aria-hidden="true"></div>
+
+    <!-- Decoración Floral Superior Fija (Esquinas) -->
+    <div class="fixed top-0 left-0 w-36 sm:w-56 pointer-events-none z-10 opacity-90" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M-10,150 Q40,90 120,10 Q60,30 -10,80 Z" fill="#fda4af" opacity="0.5"/>
+            <path d="M10,180 Q60,110 160,-10" stroke="#be123c" stroke-width="2" stroke-dasharray="4 4" opacity="0.4"/>
+            <!-- Rosa estilizada -->
+            <circle cx="45" cy="45" r="32" fill="#fb7185" opacity="0.85"/>
+            <circle cx="45" cy="45" r="22" fill="#e11d48" opacity="0.9"/>
+            <circle cx="45" cy="45" r="11" fill="#9f1239"/>
+            <!-- Flor secundaria -->
+            <circle cx="95" cy="25" r="20" fill="#fda4af"/>
+            <circle cx="95" cy="25" r="9" fill="#e11d48"/>
+            <circle cx="25" cy="100" r="22" fill="#f43f5e" opacity="0.8"/>
+            <circle cx="25" cy="100" r="10" fill="#881337"/>
+            <!-- Hojas -->
+            <ellipse cx="75" cy="65" rx="18" ry="8" transform="rotate(35 75 65)" fill="#fb7185" opacity="0.6"/>
+            <ellipse cx="55" cy="85" rx="16" ry="7" transform="rotate(65 55 85)" fill="#f43f5e" opacity="0.5"/>
+        </svg>
+    </div>
+
+    <div class="fixed top-0 right-0 w-36 sm:w-56 pointer-events-none z-10 opacity-90 transform scale-x-[-1]" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M-10,150 Q40,90 120,10 Q60,30 -10,80 Z" fill="#fda4af" opacity="0.5"/>
+            <circle cx="45" cy="45" r="32" fill="#fb7185" opacity="0.85"/>
+            <circle cx="45" cy="45" r="22" fill="#e11d48" opacity="0.9"/>
+            <circle cx="45" cy="45" r="11" fill="#9f1239"/>
+            <circle cx="95" cy="25" r="20" fill="#fda4af"/>
+            <circle cx="95" cy="25" r="9" fill="#e11d48"/>
+            <circle cx="25" cy="100" r="22" fill="#f43f5e" opacity="0.8"/>
+            <circle cx="25" cy="100" r="10" fill="#881337"/>
+        </svg>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-20">
+
+        <!-- 1. ENCABEZADO ROMÁNTICO -->
+        <header class="text-center space-y-6 pt-6 sm:pt-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-pink-300 shadow-sm text-deepRose text-xs sm:text-sm font-medium tracking-widest uppercase animate-float-slow">
+                <span>🌹</span> Un rincón hecho solo para ti <span>🌹</span>
+            </div>
+
+            <h1 class="font-script text-6xl sm:text-7xl md:text-8xl text-deepRose drop-shadow-sm leading-tight px-2">
+                Para ti, Valery
+            </h1>
+
+            <!-- Ornamento floral divisor -->
+            <div class="flex items-center justify-center gap-3 text-romanticPink" aria-hidden="true">
+                <span class="h-[1.5px] w-16 sm:w-28 bg-gradient-to-r from-transparent to-deepRose"></span>
+                <svg class="w-8 h-8 text-deepRose animate-pulse-gentle" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span class="h-[1.5px] w-16 sm:w-28 bg-gradient-to-l from-transparent to-deepRose"></span>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-10 max-w-3xl mx-auto relative overflow-hidden">
+                <p class="font-serif italic text-2xl sm:text-3xl text-passionRed leading-relaxed">
+                    "No sabía muy bien cómo explicarte todo lo que siento cuando estamos juntos, así que te hice este pequeño rincón. Es solo una forma bonita de recordarte cuánto te quiero y lo feliz que me haces todos los días."
+                </p>
+                <p class="mt-4 text-sm sm:text-base text-rose-800/80 font-medium">
+                    Abre tus cartas, toca las flores y descubre lo que guardé aquí para ti. ❤️
+                </p>
+            </div>
+        </header>
+
+        <!-- 2. SECCIÓN INTERACTIVA: SOBRES DE AMOR Y POEMAS -->
+        <section aria-labelledby="letters-heading" class="space-y-8">
+            <div class="text-center space-y-2">
+                <h2 id="letters-heading" class="font-serif text-3xl sm:text-4xl font-bold text-passionRed">
+                    💌 Cartas para Ti
+                </h2>
+                <p class="text-rose-800/80 text-sm sm:text-base">
+                    Toca cada sobre para abrirlo y leer lo que escribí pensando en ti
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Sobre 1 -->
+                <button onclick="openLetter(0, event)" class="envelope-wrapper group text-left focus:outline-none focus:ring-4 focus:ring-rose-300 rounded-2xl">
+                    <div class="envelope-card relative bg-gradient-to-b from-rose-100 to-pink-200 border-2 border-rose-300 rounded-2xl p-6 h-56 flex flex-col justify-between items-center shadow-lg transition-all duration-300 group-hover:shadow-rose-300/60 group-hover:-translate-y-1.5 overflow-hidden">
+                        <!-- Solapa superior decorativa -->
+                        <div class="envelope-flap absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-rose-300/80 to-rose-200/40" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+                        
+                        <div class="relative z-10 mt-6 wax-seal w-14 h-14 rounded-full bg-gradient-to-br from-deepRose to-passionRed flex items-center justify-center text-white text-2xl transition-transform duration-300 group-hover:scale-110">
+                            ❤️
+                        </div>
+
+                        <div class="relative z-10 text-center space-y-1">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-deepRose">Carta I</span>
+                            <h3 class="font-serif text-xl font-bold text-passionRed">Tu Mirada y Mi Mundo</h3>
+                            <p class="text-xs text-rose-700 font-medium">Toca para romper el sello ✨</p>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Sobre 2 -->
+                <button onclick="openLetter(1, event)" class="envelope-wrapper group text-left focus:outline-none focus:ring-4 focus:ring-rose-300 rounded-2xl">
+                    <div class="envelope-card relative bg-gradient-to-b from-rose-100 to-pink-200 border-2 border-rose-300 rounded-2xl p-6 h-56 flex flex-col justify-between items-center shadow-lg transition-all duration-300 group-hover:shadow-rose-300/60 group-hover:-translate-y-1.5 overflow-hidden">
+                        <div class="envelope-flap absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-rose-300/80 to-rose-200/40" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+                        
+                        <div class="relative z-10 mt-6 wax-seal w-14 h-14 rounded-full bg-gradient-to-br from-deepRose to-passionRed flex items-center justify-center text-white text-2xl transition-transform duration-300 group-hover:scale-110">
+                            🌹
+                        </div>
+
+                        <div class="relative z-10 text-center space-y-1">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-deepRose">Carta II</span>
+                            <h3 class="font-serif text-xl font-bold text-passionRed">Por Qué Te Amo Tanto</h3>
+                            <p class="text-xs text-rose-700 font-medium">Toca para romper el sello ✨</p>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Sobre 3 -->
+                <button onclick="openLetter(2, event)" class="envelope-wrapper group text-left focus:outline-none focus:ring-4 focus:ring-rose-300 rounded-2xl sm:col-span-2 lg:col-span-1">
+                    <div class="envelope-card relative bg-gradient-to-b from-rose-100 to-pink-200 border-2 border-rose-300 rounded-2xl p-6 h-56 flex flex-col justify-between items-center shadow-lg transition-all duration-300 group-hover:shadow-rose-300/60 group-hover:-translate-y-1.5 overflow-hidden">
+                        <div class="envelope-flap absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-rose-300/80 to-rose-200/40" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+                        
+                        <div class="relative z-10 mt-6 wax-seal w-14 h-14 rounded-full bg-gradient-to-br from-deepRose to-passionRed flex items-center justify-center text-white text-2xl transition-transform duration-300 group-hover:scale-110">
+                            ✨
+                        </div>
+
+                        <div class="relative z-10 text-center space-y-1">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-deepRose">Carta III</span>
+                            <h3 class="font-serif text-xl font-bold text-passionRed">Nuestro Mañana Juntos</h3>
+                            <p class="text-xs text-rose-700 font-medium">Toca para romper el sello ✨</p>
+                        </div>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. GENERADOR INTERACTIVO: RAZONES POR LAS QUE TE AMO -->
+        <section aria-labelledby="reasons-heading" class="glass-card rounded-3xl p-6 sm:p-12 text-center space-y-6 relative overflow-hidden">
+            <!-- Decoración de fondo sutil -->
+            <div class="absolute -bottom-10 -right-10 text-9xl opacity-10 pointer-events-none select-none">🌺</div>
+            <div class="absolute -top-10 -left-10 text-9xl opacity-10 pointer-events-none select-none">🌸</div>
+
+            <div class="space-y-2 relative z-10">
+                <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-deepRose text-xs font-semibold tracking-wider uppercase">
+                    Cosas que amo de ti
+                </span>
+                <h2 id="reasons-heading" class="font-serif text-3xl sm:text-4xl font-bold text-passionRed">
+                    ¿Por qué te quiero tanto?
+                </h2>
+                <p class="text-rose-800/80 text-sm sm:text-base max-w-xl mx-auto">
+                    Cada vez que presiones el botón, sale una de esas pequeñas cosas tuyas que me encantan.
+                </p>
+            </div>
+
+            <!-- Caja donde aparece la razón/poema -->
+            <div class="min-h-[140px] flex items-center justify-center p-6 rounded-2xl bg-white/90 border border-pink-200 shadow-inner max-w-2xl mx-auto relative z-10">
+                <p id="reason-display" class="font-serif italic text-xl sm:text-2xl text-passionRed transition-all duration-300">
+                    "Presiona el botón de abajo para descubrir cuánto significas para mí, mi amor..."
+                </p>
+            </div>
+
+            <div class="relative z-10 pt-2">
+                <button id="love-btn" onclick="generateLoveReason(event)" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-deepRose via-rose-600 to-passionRed text-white font-semibold text-base sm:text-lg shadow-lg shadow-rose-500/30 hover:shadow-rose-500/50 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer">
+                    <span>💖</span>
+                    <span>Dime cuánto me amas</span>
+                    <span>🌹</span>
+                </button>
+            </div>
+
+            <p id="love-counter" class="text-xs text-rose-700/80 font-medium">
+                Latidos enviados hoy: <span id="heart-count" class="font-bold text-deepRose">0</span> ❤️
+            </p>
+        </section>
+
+        <!-- 4. JARDÍN DE FLORES INTERACTIVO -->
+        <section aria-labelledby="garden-heading" class="space-y-8">
+            <div class="text-center space-y-2">
+                <h2 id="garden-heading" class="font-serif text-3xl sm:text-4xl font-bold text-passionRed">
+                    🌷 Un Pequeño Jardín para Ti
+                </h2>
+                <p class="text-rose-800/80 text-sm sm:text-base">
+                    Toca cada flor para hacerla florecer y leer lo que dice
+                </p>
+            </div>
+
+            <!-- Contenedor del mensaje de la flor seleccionada -->
+            <div id="flower-message-box" class="glass-card rounded-2xl p-5 sm:p-6 max-w-2xl mx-auto text-center border-2 border-pink-300 transition-all duration-300">
+                <p id="flower-verse" class="font-serif text-lg sm:text-2xl font-semibold text-deepRose">
+                    ✨ Elige una flor del jardín para ver su mensaje ✨
+                </p>
+            </div>
+
+            <!-- Cuadrícula de Flores SVG Interactivas -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 sm:gap-6 pt-2">
+                <!-- Flor 1: Rosa Roja -->
+                <button onclick="bloomFlower(0, event)" class="garden-flower glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-deepRose">
+                    <svg class="w-20 h-20 sm:w-24 sm:h-24" viewBox="0 0 100 100">
+                        <!-- Tallo y hojas -->
+                        <path d="M50 55 L50 92" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M50 75 Q35 65 30 75 Q40 82 50 75" fill="#22c55e"/>
+                        <path d="M50 68 Q65 58 70 68 Q60 75 50 68" fill="#16a34a"/>
+                        <!-- Pétalos de Rosa Roja -->
+                        <circle cx="50" cy="38" r="24" fill="#be123c"/>
+                        <circle cx="42" cy="34" r="16" fill="#e11d48"/>
+                        <circle cx="58" cy="36" r="16" fill="#f43f5e"/>
+                        <circle cx="50" cy="42" r="14" fill="#fb7185"/>
+                        <circle cx="50" cy="38" r="8" fill="#9f1239"/>
+                    </svg>
+                    <span class="text-xs font-semibold text-passionRed">Rosa de Pasión</span>
+                </button>
+
+                <!-- Flor 2: Peonía Rosada -->
+                <button onclick="bloomFlower(1, event)" class="garden-flower glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-deepRose">
+                    <svg class="w-20 h-20 sm:w-24 sm:h-24" viewBox="0 0 100 100">
+                        <path d="M50 55 L50 92" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M50 72 Q32 62 28 72 Q38 80 50 72" fill="#22c55e"/>
+                        <!-- Pétalos Peonía -->
+                        <g fill="#f472b6">
+                            <circle cx="50" cy="22" r="14"/>
+                            <circle cx="66" cy="34" r="14"/>
+                            <circle cx="60" cy="52" r="14"/>
+                            <circle cx="40" cy="52" r="14"/>
+                            <circle cx="34" cy="34" r="14"/>
+                        </g>
+                        <circle cx="50" cy="38" r="15" fill="#fbcfe8"/>
+                        <circle cx="50" cy="38" r="7" fill="#db2777"/>
+                    </svg>
+                    <span class="text-xs font-semibold text-passionRed">Peonía Dulce</span>
+                </button>
+
+                <!-- Flor 3: Tulipán Carmesí -->
+                <button onclick="bloomFlower(2, event)" class="garden-flower glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-deepRose">
+                    <svg class="w-20 h-20 sm:w-24 sm:h-24" viewBox="0 0 100 100">
+                        <path d="M50 55 L50 92" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M50 85 Q30 60 35 48 Q45 65 50 85" fill="#16a34a"/>
+                        <path d="M50 85 Q70 60 65 48 Q55 65 50 85" fill="#22c55e"/>
+                        <!-- Copa del Tulipán -->
+                        <path d="M32 32 C32 55, 68 55, 68 32 C68 20, 58 15, 50 26 C42 15, 32 20, 32 32 Z" fill="#e11d48"/>
+                        <path d="M40 32 C40 52, 60 52, 60 32 C60 18, 50 14, 50 14 C50 14, 40 18, 40 32 Z" fill="#fb7185"/>
+                    </svg>
+                    <span class="text-xs font-semibold text-passionRed">Tulipán Eterno</span>
+                </button>
+
+                <!-- Flor 4: Flor de Cerezo -->
+                <button onclick="bloomFlower(3, event)" class="garden-flower glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-deepRose">
+                    <svg class="w-20 h-20 sm:w-24 sm:h-24" viewBox="0 0 100 100">
+                        <path d="M50 55 L50 92" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M50 74 Q66 64 72 74 Q62 82 50 74" fill="#22c55e"/>
+                        <!-- Pétalos Cerezo -->
+                        <g fill="#fda4af">
+                            <ellipse cx="50" cy="22" rx="9" ry="15"/>
+                            <ellipse cx="66" cy="34" rx="9" ry="15" transform="rotate(72 66 34)"/>
+                            <ellipse cx="60" cy="52" rx="9" ry="15" transform="rotate(144 60 52)"/>
+                            <ellipse cx="40" cy="52" rx="9" ry="15" transform="rotate(216 40 52)"/>
+                            <ellipse cx="34" cy="34" rx="9" ry="15" transform="rotate(288 34 34)"/>
+                        </g>
+                        <circle cx="50" cy="38" r="8" fill="#e11d48"/>
+                        <circle cx="50" cy="38" r="3" fill="#ffe4e6"/>
+                    </svg>
+                    <span class="text-xs font-semibold text-passionRed">Flor de Ternura</span>
+                </button>
+
+                <!-- Flor 5: Clavel Rubí -->
+                <button onclick="bloomFlower(4, event)" class="garden-flower glass-card rounded-2xl p-4 flex flex-col items-center justify-center gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-deepRose col-span-2 sm:col-span-1">
+                    <svg class="w-20 h-20 sm:w-24 sm:h-24" viewBox="0 0 100 100">
+                        <path d="M50 55 L50 92" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M50 76 Q34 66 28 76 Q38 84 50 76" fill="#16a34a"/>
+                        <!-- Pétalos Clavel -->
+                        <circle cx="50" cy="38" r="23" fill="#9f1239"/>
+                        <polygon points="50,14 56,24 68,20 64,32 74,38 64,44 68,56 56,52 50,62 44,52 32,56 36,44 26,38 36,32 32,20 44,24" fill="#f43f5e"/>
+                        <circle cx="50" cy="38" r="10" fill="#fecdd3"/>
+                        <circle cx="50" cy="38" r="4" fill="#be123c"/>
+                    </svg>
+                    <span class="text-xs font-semibold text-passionRed">Clavel de Mi Alma</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- PIE DE PÁGINA ROMÁNTICO -->
+        <footer class="text-center pt-8 pb-12 space-y-3">
+            <div class="inline-flex items-center gap-2 text-deepRose text-xl">
+                <span>🌸</span><span>❤️</span><span>🌹</span><span>❤️</span><span>🌸</span>
+            </div>
+            <p class="font-script text-3xl sm:text-4xl text-passionRed">
+                Te amo muchísimo, mi amor
+            </p>
+            <p class="text-xs text-rose-800/70">
+                Hecho con todo mi cariño solo para verte sonreír.
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- MODAL PARA LEER LAS CARTAS / POEMAS -->
+    <div id="letter-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-rose-950/65 backdrop-blur-sm transition-opacity duration-300 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-creamPaper border-2 border-rose-300 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative transform transition-all duration-300 scale-95 opacity-0 my-auto max-h-[90vh] overflow-y-auto" id="modal-content">
+            
+            <!-- Decoración superior del papel con botón de salida claro -->
+            <div class="flex justify-between items-center border-b border-rose-200 pb-4 mb-5 sticky top-0 bg-creamPaper/95 backdrop-blur-sm z-10">
+                <span id="modal-tag" class="text-xs font-bold uppercase tracking-widest text-deepRose bg-rose-100 px-3 py-1 rounded-full">
+                    Para ti
+                </span>
+                <button type="button" onclick="closeLetter()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rose-100 hover:bg-deepRose text-passionRed hover:text-white text-xs sm:text-sm font-bold shadow-sm transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-deepRose" aria-label="Cerrar carta">
+                    <span>Salir</span>
+                    <span class="text-base leading-none">✕</span>
+                </button>
+            </div>
+
+            <!-- Título y Poema -->
+            <div class="space-y-5 text-center">
+                <h3 id="modal-title" class="font-script text-4xl sm:text-5xl text-deepRose">
+                    Título del Poema
+                </h3>
+                
+                <div id="modal-poem" class="font-serif italic text-xl sm:text-2xl text-rose-950 leading-relaxed space-y-3.5 py-2">
+                    <!-- Contenido inyectado por JS -->
+                </div>
+
+                <div class="pt-4 border-t border-rose-200">
+                    <p class="font-script text-2xl text-passionRed">Con todo mi amor, para siempre tuyo ❤️</p>
+                </div>
+            </div>
+
+            <!-- Botón inferior bien visible para cerrar la carta y volver -->
+            <div class="mt-6 pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button type="button" onclick="closeLetter()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-deepRose to-passionRed hover:from-passionRed hover:to-deepRose text-white text-sm sm:text-base font-semibold shadow-lg shadow-rose-500/30 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-4 focus:ring-rose-300">
+                    <span>Cerrar carta y volver</span>
+                    <span>❤️</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LÓGICA INTERACTIVA EN JAVASCRIPT -->
+    <script>
+        // ==========================================
+        // 1. DATOS ROMÁNTICOS HUMANIZADOS Y NATURALES
+        // ==========================================
+        const loveLetters = [
+            {
+                tag: "Carta I • Contigo",
+                title: "Tu Mirada y Mi Calma",
+                verses: [
+                    "No hace falta buscar mucho para encontrar lo bonito,",
+                    "me basta con verte reír de la nada,",
+                    "o notar cómo me miras cuando crees que no me doy cuenta.",
+                    "Contigo los días pesados se vuelven ligeros,",
+                    "el ruido de afuera se apaga un rato,",
+                    "y cualquier lugar común se vuelve mi favorito",
+                    "solo porque estás ahí conmigo."
+                ]
+            },
+            {
+                tag: "Carta II • Lo que siento",
+                title: "Por Qué Me Encantas Tanto",
+                verses: [
+                    "Me gustas así, tal como eres sin intentarlo,",
+                    "con tu forma tan tuya de hablar y de cuidar,",
+                    "con esa ternura que te sale sin darte cuenta.",
+                    "A veces me quedo pensando en la suerte que tuve",
+                    "de cruzarte en mi camino, Valery,",
+                    "porque desde que llegaste a mi vida",
+                    "quererte se volvió lo más natural del mundo."
+                ]
+            },
+            {
+                tag: "Carta III • Nosotros",
+                title: "Todos Nuestros Días",
+                verses: [
+                    "No quiero prometerte cosas imposibles,",
+                    "prefiero estar ahí en lo sencillo de cada día:",
+                    "escucharte cuando tengas algo que contar,",
+                    "abrazarte fuerte cuando necesites paz,",
+                    "y seguir coleccionando momentos juntos.",
+                    "Porque si me dieran a elegir otra vez,",
+                    "sin pensarlo dos veces te volvería a elegir a ti."
+                ]
+            }
+        ];
+
+        const loveReasons = [
+            "Me encanta cómo se te iluminan los ojos cuando hablas de algo que te emociona.",
+            "Porque con un solo abrazo tuyo se me reinicia el día entero y se me pasa cualquier estrés.",
+            "Amo lo bonita que te ves incluso en los momentos más simples, sin siquiera intentarlo.",
+            "Porque hablar contigo se siente tan fácil y tan cómodo que el tiempo se me pasa volando.",
+            "Me enamora tu forma de ser tan dulce y la manera en que te preocupas por los demás.",
+            "Porque hasta el plan más sencillo del mundo se vuelve increíble si lo hago contigo.",
+            "Amo tu risa; de verdad es mi sonido favorito y haría lo que fuera por provocarla.",
+            "Porque desde que estamos juntos siento una paz que no había sentido antes.",
+            "Me encanta cada pequeño detalle tuyo, tus gestos, tu voz y cómo me miras.",
+            "Te amo muchísimo, mi vida, y cada día me convenzo más de que eres lo mejor que me ha pasado."
+        ];
+
+        const flowerVerses = [
+            "🌹 Rosa de Pasión: «Eres lo más bonito que me ha pasado; no me canso de quererte cada día más.»",
+            "🌸 Peonía Dulce: «Tienes una ternura que me desarma por completo cada vez que estoy contigo.»",
+            "🌷 Tulipán Eterno: «Me encanta todo de ti, desde tus ocurrencias hasta tu forma de abrazar.»",
+            "🌺 Flor de Ternura: «Contigo entendí que estar enamorado es sentir paz y emoción al mismo tiempo.»",
+            "❤️ Clavel de Mi Alma: «Gracias por ser tú, por tu cariño y por hacerme tan feliz, mi amor.»"
+        ];
+
+        // ==========================================
+        // 2. LLUVIA DE PÉTALOS ANIMADOS EN EL FONDO
+        // ==========================================
+        const petalContainer = document.getElementById('petal-container');
+        const petalSymbols = ['🌸', '🌹', '💮', '🩷', '🌺'];
+
+        function createFallingPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('falling-petal');
+            
+            // Selección aleatoria de símbolo o pétalo SVG
+            const useSvg = Math.random() > 0.45;
+            if (useSvg) {
+                const colors = ['#fb7185', '#f43f5e', '#fda4af', '#e11d48'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                petal.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="${color}" opacity="0.75"><path d="M12 2C7 7 4 12 4 16C4 20.4 7.6 22 12 22C16.4 22 20 20.4 20 16C20 12 17 7 12 2Z"/></svg>`;
+            } else {
+                petal.textContent = petalSymbols[Math.floor(Math.random() * petalSymbols.length)];
+                petal.style.fontSize = `${Math.random() * 12 + 12}px`;
+            }
+
+            // Posición y física aleatorias
+            const startLeft = Math.random() * 100;
+            const duration = Math.random() * 6 + 7; // entre 7s y 13s
+            const sway = (Math.random() - 0.5) * 160; // movimiento lateral
+
+            petal.style.left = `${startLeft}vw`;
+            petal.style.animationDuration = `${duration}s`;
+            petal.style.setProperty('--sway', `${sway}px`);
+
+            petalContainer.appendChild(petal);
+
+            // Eliminar del DOM al terminar para mantener óptimo rendimiento
+            setTimeout(() => {
+                petal.remove();
+            }, duration * 1000);
+        }
+
+        // Iniciar lluvia suave de pétalos
+        setInterval(createFallingPetal, 650);
+        // Crear unos cuantos pétalos iniciales
+        for (let i = 0; i < 8; i++) {
+            setTimeout(createFallingPetal, i * 250);
+        }
+
+        // ==========================================
+        // 3. EFECTO EXPLOSIÓN DE CORAZONES Y FLORES AL HACER CLIC
+        // ==========================================
+        function spawnHeartBurst(x, y, count = 12) {
+            const icons = ['❤️', '💖', '🌹', '🌸', '✨', '💕'];
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('span');
+                particle.classList.add('burst-particle');
+                particle.textContent = icons[Math.floor(Math.random() * icons.length)];
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                particle.style.fontSize = `${Math.random() * 14 + 14}px`;
+
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+                const velocity = Math.random() * 110 + 50;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity - 30;
+                const rot = (Math.random() - 0.5) * 360;
+
+                particle.style.setProperty('--tx', `${tx}px`);
+                particle.style.setProperty('--ty', `${ty}px`);
+                particle.style.setProperty('--rot', `${rot}deg`);
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 1100);
+            }
+        }
+
+        // ==========================================
+        // 4. INTERACCIÓN DE CARTAS / SOBRES DE AMOR
+        // ==========================================
+        const modal = document.getElementById('letter-modal');
+        const modalContent = document.getElementById('modal-content');
+        const modalTag = document.getElementById('modal-tag');
+        const modalTitle = document.getElementById('modal-title');
+        const modalPoem = document.getElementById('modal-poem');
+
+        function openLetter(index, event) {
+            const letter = loveLetters[index];
+            if (!letter) return;
+
+            // Efecto de partículas desde donde tocó
+            if (event && event.clientX) {
+                spawnHeartBurst(event.clientX, event.clientY, 14);
+            }
+
+            modalTag.textContent = letter.tag;
+            modalTitle.textContent = letter.title;
+            modalPoem.innerHTML = letter.verses
+                .map(line => `<p>${line}</p>`)
+                .join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Pequeño retraso para activar la transición CSS
+            requestAnimationFrame(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            });
+        }
+
+        function closeLetter() {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 250);
+        }
+
+        // Cerrar modal al hacer clic fuera de la carta o con Escape
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeLetter();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeLetter();
+            }
+        });
+
+        // ==========================================
+        // 5. GENERADOR DE RAZONES DE AMOR
+        // ==========================================
+        let lastReasonIndex = -1;
+        let heartCounter = 0;
+        const reasonDisplay = document.getElementById('reason-display');
+        const heartCountEl = document.getElementById('heart-count');
+
+        function generateLoveReason(event) {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * loveReasons.length);
+            } while (randomIndex === lastReasonIndex && loveReasons.length > 1);
+            
+            lastReasonIndex = randomIndex;
+            heartCounter++;
+            heartCountEl.textContent = heartCounter;
+
+            // Animación suave de cambio de texto
+            reasonDisplay.style.opacity = '0';
+            reasonDisplay.style.transform = 'translateY(6px)';
+
+            setTimeout(() => {
+                reasonDisplay.textContent = `"${loveReasons[randomIndex]}"`;
+                reasonDisplay.style.opacity = '1';
+                reasonDisplay.style.transform = 'translateY(0)';
+            }, 180);
+
+            // Explosión de corazones desde el botón
+            const rect = event.currentTarget.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            spawnHeartBurst(centerX, centerY, 16);
+        }
+
+        // ==========================================
+        // 6. JARDÍN DE FLORES INTERACTIVO
+        // ==========================================
+        const flowerVerseEl = document.getElementById('flower-verse');
+        const flowerMessageBox = document.getElementById('flower-message-box');
+
+        function bloomFlower(index, event) {
+            const verse = flowerVerses[index];
+            if (!verse) return;
+
+            // Resaltar flor seleccionada
+            document.querySelectorAll('.garden-flower').forEach(btn => btn.classList.remove('bloomed', 'ring-2', 'ring-deepRose'));
+            event.currentTarget.classList.add('bloomed', 'ring-2', 'ring-deepRose');
+
+            // Actualizar verso con animación
+            flowerVerseEl.style.opacity = '0';
+            setTimeout(() => {
+                flowerVerseEl.textContent = verse;
+                flowerVerseEl.style.opacity = '1';
+                flowerMessageBox.classList.add('bg-rose-50/95');
+            }, 150);
+
+            // Partículas florales desde la flor
+            const rect = event.currentTarget.getBoundingClientRect();
+            spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+        }
+    </script>
+</body>
+</html>
+```
